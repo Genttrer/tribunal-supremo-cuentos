@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#180d0b">
+  <title>Tribunal Supremo de Cuentos</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--gold:#d8b878;--gold2:#f0d7a1;--ink:#1a100e;--red:#6e1825;--cream:#f4ead8}
+*{box-sizing:border-box}body{margin:0;background:#160d0b;color:var(--cream);font-family:'DM Sans',sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.screen{min-height:100vh}
+.home-screen{display:grid;place-items:center;padding:24px;background:linear-gradient(90deg,rgba(13,7,6,.86),rgba(22,9,10,.65)),repeating-linear-gradient(90deg,#291711 0 42px,#321c15 43px 46px);position:relative;overflow:hidden}.home-screen:before,.home-screen:after{content:"";position:absolute;inset:18px;border:1px solid rgba(216,184,120,.35);pointer-events:none}.home-screen:after{inset:27px;border-color:rgba(216,184,120,.12)}
+.home-panel{width:min(650px,100%);padding:48px 42px;text-align:center;background:linear-gradient(145deg,rgba(45,23,19,.96),rgba(20,12,11,.98));border:1px solid #9a7542;box-shadow:0 24px 80px #0009;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}.home-panel h1,.verdict-card h1{font:800 clamp(34px,7vw,62px)/1.08 Cinzel,serif;letter-spacing:1px;margin:24px 0}.home-panel h1 span{color:var(--gold)}.intro{color:#d6c6b4;line-height:1.6;max-width:440px;margin:0 auto 34px}.field-label{display:block;text-align:left;font-size:10px;letter-spacing:2px;color:var(--gold);margin:18px 0 9px;font-weight:700}select,input,textarea{width:100%;background:#160f0e;color:#f8eddb;border:1px solid #77583e;border-radius:4px;padding:14px;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--gold)}.primary-button,.send-button{background:linear-gradient(#d7b777,#a77b3f);color:#21140d;border:0;padding:15px 20px;font-weight:800;letter-spacing:1px;border-radius:3px}.home-panel .primary-button{width:100%;margin-top:20px}.primary-button span{float:right}.small-note{font-size:9px;letter-spacing:2px;color:#a78c69;margin-top:24px}
+.court-screen{background:radial-gradient(ellipse at 50% 20%,#512b25 0,#241411 55%,#100a09 100%);padding:18px clamp(12px,3vw,40px) 28px}.court-header{display:flex;align-items:center;gap:18px;max-width:1200px;margin:0 auto 14px}.court-header h2{font:600 clamp(17px,3vw,25px) Cinzel;margin:4px 0}.court-header .eyebrow{margin:0;font-size:8px}.quiet-button{background:transparent;color:var(--gold2);border:1px solid #806342;padding:10px 13px;border-radius:3px}.session-tag{margin-left:auto;border:1px solid #855b42;color:#d9b78c;padding:8px 10px;font-size:9px;letter-spacing:1px;white-space:nowrap}
+.courtroom{height:min(56vw,510px);min-height:350px;max-width:1200px;margin:auto;position:relative;overflow:hidden;border:1px solid #8a6743;background:linear-gradient(180deg,#301a17 0%,#4a2521 45%,#291512 46%,#160e0c 100%);box-shadow:inset 0 0 100px #080403,0 15px 45px #0008}.court-arch{position:absolute;top:-16%;left:17%;width:66%;height:75%;border:18px solid #6b432c;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:inset 0 0 0 5px #a37a4d,0 0 0 5px #24130f}.court-emblem{position:absolute;top:10%;left:50%;transform:translateX(-50%);font-size:42px;color:var(--gold);text-shadow:0 3px 8px #000}.wall-label{position:absolute;top:30%;width:100%;text-align:center;color:#c39b67;font:11px Cinzel;letter-spacing:3px}.characters{position:absolute;top:34%;left:0;right:0;display:flex;justify-content:center;align-items:end;gap:clamp(18px,7vw,110px)}.person{text-align:center;width:155px;position:relative}.portrait{width:clamp(76px,10vw,112px);height:clamp(76px,10vw,112px);margin:auto;border-radius:50%;display:grid;place-items:center;border:4px solid #c09a5e;box-shadow:0 8px 18px #0008;font-size:clamp(42px,6vw,65px);background:radial-gradient(circle at 35% 25%,#e0c49a,#8e5e3b 75%)}.portrait-defendant{background:radial-gradient(circle at 35% 25%,#b5a18a,#51413b 75%)}.person h3{font:600 14px Cinzel;margin:10px 0 3px}.person p{font-size:9px;letter-spacing:2px;color:#d3ad72;margin:0}.speaking-indicator{display:block;width:7px;height:7px;border-radius:50%;background:#59443b;margin:8px auto}.person.speaking .speaking-indicator{background:#7bd38b;box-shadow:0 0 12px #7bd38b;animation:pulse .6s infinite alternate}.person.speaking .portrait{animation:talk .18s infinite alternate}@keyframes pulse{to{opacity:.3}}@keyframes talk{to{transform:translateY(-2px) scale(1.025)}}.court-gap{font:700 14px Cinzel;color:#d4b77f;margin-bottom:50px}.bench{position:absolute;bottom:22%;height:12%;left:8%;right:8%;background:linear-gradient(#75482d,#3d2117);border:5px solid #a47745;box-shadow:0 8px 20px #0009}.judge-desk{position:absolute;bottom:-1px;left:0;right:0;height:22%;background:linear-gradient(180deg,#71452a,#321b13 30%,#1b100d);border-top:7px solid #9b7042;box-shadow:0 -8px 25px #0008}.desk-plaque{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:600 11px Cinzel;letter-spacing:3px;color:#e3c58d;border:1px solid #a17b4b;padding:5px 18px}.desk-controls{height:100%;display:flex;align-items:end;justify-content:space-between;padding:12px 22px}.case-status{font-size:11px;color:#ddc8a9;display:flex;align-items:center;gap:8px}.status-dot{width:7px;height:7px;border-radius:50%;background:#c9a45f}.gavel-button{border:1px solid #c19a5e;background:linear-gradient(145deg,#8b5a32,#3b2117);color:#fff1d2;border-radius:5px;padding:7px 12px;font-size:26px;box-shadow:0 4px 10px #0008;transform:rotate(-5deg)}.gavel-button small{display:block;font:700 8px 'DM Sans';letter-spacing:1px;transform:rotate(5deg)}
+.interaction-panel{max-width:1200px;margin:14px auto 0;background:#211411;border:1px solid #63452f;padding:12px}.witness-tabs{display:flex;gap:8px;flex-wrap:wrap}.witness-tab{background:#38221b;color:#d9c4a4;border:1px solid #63452f;padding:10px 13px;border-radius:3px;font-size:12px}.witness-tab.active{background:#71402f;border-color:#c49a5d;color:#fff0d4}.transcript{height:125px;overflow:auto;background:#140e0c;border:1px solid #493126;margin:10px 0;padding:12px}.system-message{color:#bda98f;font-size:12px}.message{font-size:13px;line-height:1.5;margin:0 0 12px}.message strong{color:var(--gold2)}.message.judge strong{color:#9bc9d9}.question-form{display:flex;gap:8px}.question-form input{min-width:0}.mic-button{background:#3a211b;border:1px solid #8c6744;color:#fff;padding:0 14px;border-radius:4px;font-size:20px}.mic-button.listening{background:#8c2630;box-shadow:0 0 0 3px #8c263044}.send-button{padding:0 16px;font-size:10px}.voice-help{font-size:10px;color:#9e8a73;margin:8px 2px 0}
+.verdict-screen{display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse,#51271f,#100908)}.verdict-card{width:min(620px,100%);padding:35px;background:#211411;border:1px solid #b18a51;box-shadow:0 20px 70px #0009}.verdict-card h1{font-size:clamp(30px,6vw,48px);color:var(--gold);margin:15px 0}.verdict-case{font:15px Cinzel;color:#dfc7a2}.verdict-copy{color:#c5b29a;font-size:13px}.verdict-card textarea{resize:vertical}.verdict-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.final-announcement{margin-top:20px;padding:18px;border:1px solid #c19a5e;background:#160e0c;line-height:1.6}.final-announcement h2{font:600 21px Cinzel;color:var(--gold);margin:0 0 8px}
+@media(max-width:600px){.home-panel{padding:34px 22px}.court-header{gap:9px}.session-tag{font-size:7px;padding:6px}.courtroom{min-height:365px;height:420px}.characters{top:33%;gap:3px}.person{width:125px}.person h3{font-size:11px}.wall-label{font-size:8px;letter-spacing:1px}.bench{left:3%;right:3%}.desk-controls{padding:10px}.question-form{display:grid;grid-template-columns:1fr auto}.question-form input{grid-column:1/3}.send-button{min-height:44px}.verdict-card{padding:25px 20px}.verdict-actions{flex-direction:column}.verdict-actions button{width:100%}}
+
+  </style>
+</head>
+<body>
+  <main id="app">
+    <section id="home" class="screen home-screen">
+      <div class="home-panel">
+        <p class="eyebrow">JUZGADO DE LOS REINOS FANTÁSTICOS</p>
+        <h1>TRIBUNAL <span>SUPREMO</span><br>DE CUENTOS</h1>
+        <p class="intro">Cada cuento tiene dos versiones. Tú decides cuál merece ser escuchada.</p>
+        <label class="field-label" for="caseSelect">ELIGE UN CASO</label>
+        <select id="caseSelect">
+          <option value="pigs">El lobo y los tres cerditos</option>
+          <option value="hood">Caperucita contra el lobo</option>
+          <option value="bears">Ricitos de Oro contra los tres osos</option>
+        </select>
+        <button id="enterCourt" class="primary-button">ENTRAR EN LA SALA <span>→</span></button>
+        <p class="small-note">TÚ ERES EL JUEZ · LA SENTENCIA ES TUYA</p>
+      </div>
+    </section>
+
+    <section id="court" class="screen court-screen hidden">
+      <header class="court-header">
+        <button id="backHome" class="quiet-button">← Casos</button>
+        <div><p class="eyebrow">TRIBUNAL SUPREMO DE CUENTOS</p><h2 id="caseTitle">El lobo y los tres cerditos</h2></div>
+        <span class="session-tag">SESIÓN ABIERTA</span>
+      </header>
+
+      <div class="courtroom">
+        <div class="court-arch"></div>
+        <div class="court-emblem">⚖</div>
+        <div class="wall-label">SALA PRINCIPAL · REINO DE LOS CUENTOS</div>
+        <div class="characters">
+          <article class="person" id="prosecutor">
+            <div class="portrait portrait-prosecutor"><span id="prosecutorEmoji">🐷</span></div>
+            <h3 id="prosecutorName">El acusador</h3>
+            <p>ACUSACIÓN</p>
+            <span class="speaking-indicator"></span>
+          </article>
+          <div class="court-gap"><span>VS.</span></div>
+          <article class="person" id="defendant">
+            <div class="portrait portrait-defendant"><span id="defendantEmoji">🐺</span></div>
+            <h3 id="defendantName">El acusado</h3>
+            <p>DEFENSA</p>
+            <span class="speaking-indicator"></span>
+          </article>
+        </div>
+        <div class="bench"></div>
+        <div class="judge-desk">
+          <div class="desk-plaque">EL JUEZ</div>
+          <div class="desk-controls">
+            <div class="case-status"><span class="status-dot"></span><span id="statusText">Esperando al juez</span></div>
+            <button id="gavelButton" class="gavel-button" title="Abrir sentencia" aria-label="Abrir sentencia">🔨<small>SENTENCIA</small></button>
+          </div>
+        </div>
+      </div>
+
+      <section class="interaction-panel">
+        <div class="witness-tabs">
+          <button class="witness-tab active" data-witness="prosecutor" id="prosecutorTab">🐷 Interrogar al acusador</button>
+          <button class="witness-tab" data-witness="defendant" id="defendantTab">🐺 Interrogar al acusado</button>
+        </div>
+        <div id="transcript" class="transcript" aria-live="polite">
+          <p class="system-message">El juicio ha comenzado. Escucha las versiones de ambas partes y después formula tus preguntas.</p>
+        </div>
+        <form id="questionForm" class="question-form">
+          <input id="questionInput" autocomplete="off" maxlength="500" placeholder="Escribe tu pregunta al personaje..." aria-label="Tu pregunta">
+          <button id="micButton" type="button" class="mic-button" title="Hablar por micrófono">🎙</button>
+          <button type="submit" class="send-button">PREGUNTAR</button>
+        </form>
+        <p id="voiceHelp" class="voice-help">También puedes usar el micrófono si tu navegador lo admite.</p>
+      </section>
+    </section>
+
+    <section id="verdict" class="screen verdict-screen hidden">
+      <div class="verdict-card">
+        <p class="eyebrow">TRIBUNAL SUPREMO DE CUENTOS</p>
+        <h1>LA SENTENCIA</h1>
+        <p id="verdictCaseName" class="verdict-case"></p>
+        <p class="verdict-copy">Después de escuchar a las partes, el juez dicta su resolución.</p>
+        <label class="field-label" for="guiltySelect">DECLARO RESPONSABLE A</label>
+        <select id="guiltySelect"></select>
+        <label class="field-label" for="reasonInput">MOTIVOS DE LA SENTENCIA</label>
+        <textarea id="reasonInput" rows="3" maxlength="600" placeholder="Explica brevemente tu decisión..."></textarea>
+        <div class="verdict-actions">
+          <button id="cancelVerdict" class="quiet-button">Volver al juicio</button>
+          <button id="announceVerdict" class="primary-button">DICTAR SENTENCIA ⚖</button>
+        </div>
+        <div id="finalAnnouncement" class="final-announcement hidden" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+const cases = {
+  pigs: {
+    title: "El lobo y los tres cerditos",
+    prosecutor: "El primer cerdito",
+    defendant: "El lobo",
+    prosecutorEmoji: "🐷", defendantEmoji: "🐺",
+    intro: "El primer cerdito acusa al lobo de destruir las casas de sus hermanos. El lobo sostiene que todo fue un malentendido.",
+    opening: "¡Señoría! El lobo destruyó nuestras casas y puso a nuestra familia en peligro. Queremos que se haga justicia.",
+    defense: "¡Protesto! Yo solo estaba intentando entrar para hablar. Además, nadie ha escuchado todavía mi versión."
+  },
+  hood: {
+    title: "Caperucita contra el lobo",
+    prosecutor: "Caperucita Roja",
+    defendant: "El lobo",
+    prosecutorEmoji: "🧺", defendantEmoji: "🐺",
+    intro: "Caperucita acusa al lobo de engañarla y causar problemas en el bosque. El lobo pide que se escuche su versión.",
+    opening: "Señoría, el lobo me engañó en el bosque y no respetó mi confianza. Quiero explicar lo que pasó.",
+    defense: "No todo ocurrió como ella cuenta. Pido que me dejen explicar mis motivos antes de decidir."
+  },
+  bears: {
+    title: "Ricitos de Oro contra los tres osos",
+    prosecutor: "Papá Oso",
+    defendant: "Ricitos de Oro",
+    prosecutorEmoji: "🐻", defendantEmoji: "👱‍♀️",
+    intro: "La familia Oso acusa a Ricitos de entrar en su casa sin permiso y usar sus pertenencias.",
+    opening: "¡Señoría! Alguien entró en nuestra casa, probó nuestra comida y rompió una de nuestras sillas. Exigimos una explicación.",
+    defense: "No quería hacer daño a nadie. Estaba cansada y me equivoqué al entrar. Quiero contar lo que pasó."
+  }
+};
+let currentCase = cases.pigs;
+let selectedWitness = "prosecutor";
+let history = [];
+let recognition = null;
+const $ = id => document.getElementById(id);
+function show(id){["home","court","verdict"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+function addMessage(name,text,kind=""){
+  const p=document.createElement("p");p.className=`message ${kind}`;
+  const strong=document.createElement("strong");strong.textContent=name+": ";
+  p.append(strong,document.createTextNode(text));$("transcript").append(p);$("transcript").scrollTop=$("transcript").scrollHeight;
+}
+function setWitness(witness){
+  selectedWitness=witness;
+  $("prosecutorTab").classList.toggle("active",witness==="prosecutor");
+  $("defendantTab").classList.toggle("active",witness==="defendant");
+  $("statusText").textContent=`Interrogando a ${witness==="prosecutor"?currentCase.prosecutor:currentCase.defendant}`;
+}
+function speak(text,person){
+  if(!("speechSynthesis" in window))return;
+  window.speechSynthesis.cancel();
+  document.querySelectorAll(".person").forEach(el=>el.classList.remove("speaking"));
+  const target=$(person);target.classList.add("speaking");
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang="es-ES";utterance.rate=.96;
+  utterance.onend=()=>target.classList.remove("speaking");utterance.onerror=()=>target.classList.remove("speaking");
+  window.speechSynthesis.speak(utterance);
+}
+function startCase(){
+  const key=$("caseSelect").value;currentCase=cases[key];history=[];show("court");
+  $("caseTitle").textContent=currentCase.title;
+  $("prosecutorName").textContent=currentCase.prosecutor;$("defendantName").textContent=currentCase.defendant;
+  $("prosecutorEmoji").textContent=currentCase.prosecutorEmoji;$("defendantEmoji").textContent=currentCase.defendantEmoji;
+  $("prosecutorTab").textContent=`${currentCase.prosecutorEmoji} Interrogar al acusador`;
+  $("defendantTab").textContent=`${currentCase.defendantEmoji} Interrogar al acusado`;
+  $("transcript").replaceChildren();
+  addMessage("Tribunal",currentCase.intro,"judge");
+  addMessage(currentCase.prosecutor,currentCase.opening);addMessage(currentCase.defendant,currentCase.defense);
+  history.push({role:"user",content:"El acusador ha declarado: "+currentCase.opening});
+  history.push({role:"user",content:"El acusado ha declarado: "+currentCase.defense});
+  setWitness("prosecutor");$("voiceHelp").textContent="Puedes escribir o usar el micrófono. Las voces se reproducen con la función de voz del navegador.";
+}
+async function ask(question){
+  const q=question.trim();if(!q)return;
+  $("questionInput").value="";addMessage("Juez",q,"judge");
+  const witnessName=selectedWitness==="prosecutor"?currentCase.prosecutor:currentCase.defendant;
+  const person=selectedWitness;
+  history.push({role:"user",content:`El juez pregunta a ${witnessName}: ${q}`});
+  $("statusText").textContent=`${witnessName} está respondiendo...`;
+  const loading=document.createElement("p");loading.className="system-message";loading.textContent=`${witnessName} está pensando...`;$("transcript").append(loading);
+  try{
+    const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({caseTitle:currentCase.title,caseContext:currentCase.intro,character:witnessName,side:person,history:history.slice(-12),question:q})});
+    const data=await response.json();loading.remove();
+    if(!response.ok)throw new Error(data.error||"No se pudo obtener respuesta.");
+    addMessage(witnessName,data.reply);history.push({role:"model",content:data.reply});speak(data.reply,person);
+  }catch(error){loading.remove();addMessage("Sistema",error.message+" Comprueba que has configurado GEMINI_API_KEY en Vercel.","judge");}
+  $("statusText").textContent=`Interrogando a ${witnessName}`;
+}
+$("enterCourt").addEventListener("click",startCase);
+$("backHome").addEventListener("click",()=>{window.speechSynthesis?.cancel();show("home");});
+$("prosecutorTab").addEventListener("click",()=>setWitness("prosecutor"));
+$("defendantTab").addEventListener("click",()=>setWitness("defendant"));
+$("questionForm").addEventListener("submit",e=>{e.preventDefault();ask($("questionInput").value);});
+$("gavelButton").addEventListener("click",()=>{
+  window.speechSynthesis?.cancel();$("verdictCaseName").textContent=currentCase.title;
+  $("guiltySelect").replaceChildren();
+  [currentCase.prosecutor,currentCase.defendant,"Ninguna de las partes","Ambas partes"].forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;$("guiltySelect").append(o);});
+  $("finalAnnouncement").classList.add("hidden");show("verdict");
+});
+$("cancelVerdict").addEventListener("click",()=>show("court"));
+$("announceVerdict").addEventListener("click",()=>{
+  const responsible=$("guiltySelect").value;const reason=$("reasonInput").value.trim();
+  const box=$("finalAnnouncement");box.replaceChildren();
+  const h=document.createElement("h2");h.textContent="¡ORDEN EN LA SALA!";
+  const p=document.createElement("p");p.textContent=responsible==="Ninguna de las partes"?"El tribunal declara que ninguna de las partes es responsable.":responsible==="Ambas partes"?"El tribunal considera responsables a ambas partes.":`El tribunal declara responsable a ${responsible}.`;
+  const r=document.createElement("p");r.textContent=reason?`Motivos: ${reason}`:"El juez ha dictado sentencia.";
+  box.append(h,p,r);box.classList.remove("hidden");
+  const utterance=new SpeechSynthesisUtterance(p.textContent);utterance.lang="es-ES";window.speechSynthesis?.speak(utterance);
+});
+$("micButton").addEventListener("click",()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){$("voiceHelp").textContent="Tu navegador no admite reconocimiento de voz. Puedes escribir tu pregunta.";return;}
+  if(recognition){recognition.stop();recognition=null;$("micButton").classList.remove("listening");return;}
+  recognition=new SpeechRecognition();recognition.lang="es-ES";recognition.interimResults=true;
+  recognition.onstart=()=>$("micButton").classList.add("listening");
+  recognition.onresult=e=>{let text="";for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;$("questionInput").value=text;};
+  recognition.onerror=()=>{$("voiceHelp").textContent="No se pudo activar el micrófono. Revisa los permisos del navegador.";};
+  recognition.onend=()=>{$("micButton").classList.remove("listening");recognition=null;};
+  recognition.start();
+});
+
+  </script>
+</body>
+</html>
