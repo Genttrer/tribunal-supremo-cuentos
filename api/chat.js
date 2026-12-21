@@ -8,8 +8,8 @@ const corta = (t, n) => String(t || "").slice(0, n);
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "Usa POST" });
-  const clave = process.env.ANTHROPIC_API_KEY;
-  if (!clave) return res.status(500).json({ error: "Falta ANTHROPIC_API_KEY en Vercel" });
+  const clave = process.env.GEMINI_API_KEY;
+  if (!clave) return res.status(500).json({ error: "Falta GEMINI_API_KEY en Vercel" });
 
   const b = req.body || {};
   const c = CASOS[b.caso] || CASOS[0];
@@ -28,14 +28,14 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": clave, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 1000, system, messages: [{ role: "user", content: mensaje }] })
+      headers: { "content-type": "application/json", "x-goog-api-key": clave },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: mensaje }] }] })
     });
     const data = await r.json();
     if (!r.ok) { console.error(data); return res.status(502).json({ error: "La IA no respondió" }); }
-    const texto = data.content.filter(c => c.type === "text").map(c => c.text).join("");
+    const texto = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
     res.status(200).json({ texto });
   } catch (e) {
     console.error(e);
